@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-083954-78D6-PrintedPrimeOrderMatroidBaseBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "a376e58e122cfa02f07c295d887ca9d7ce87133f1273603a2933d8461188acab",
+      "source": {
+        "revision": "47e72f00e7cc32c72eb51063babde3be3502826f",
+        "path": "README.md",
+        "sha256": "40b29f5f512acf94c3fae25b4cd6df26975c5fea3ec02a06f0569c46cdacb597",
+        "authors": [
+          "Open Problem Garden"
+        ],
+        "locator": "Open Problem Garden, node 369, Discussion, Schrijver and Seymour as printed",
+        "prior_credit": "The Garden discussion omits the correction of one minus the rank that appears in Schrijver and Seymour’s Theorem 2.1. The mistake belongs to the transcription."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the following formula printed in the Garden hold for every finite matroid $M$ and map $w:E\\to\\mathbb Z_p$ with $p$ prime? The number of distinct base weight sums is at least $\\min(p,\\sum_g r(w^{-1}(g)))$.",
+          "title": "A false prime-order rank bound printed in the Garden",
+          "value": "A free matroid on two elements with both weights zero refutes the displayed bound modulo two."
+        },
+        "zh": {
+          "statement": "题库印出的下界是否对所有有限拟阵 $M$、素数 $p$ 及映射 $w:E\\to\\mathbb Z_p$ 成立？不同的基权和数量至少为 $\\min(p,\\sum_g r(w^{-1}(g)))$。",
+          "title": "题库误印的素数阶秩下界及其反例",
+          "value": "取两个元素上的自由拟阵，两权都为零，模二即得印刷式的反例。"
+        }
+      }
+    }
+  }
 }
