@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime two is included and already refutes the formula.",
+      "clause": "prime",
+      "conclusion": "The bound is claimed for every prime.",
+      "definitions": "The modulus is a natural number with the prime property.",
+      "dependencies": "Uses the prime predicate on natural numbers.",
+      "hypotheses": "The instance for a nonzero modulus follows from primality.",
+      "nonvacuity": "Primes exist, so the statement is not empty.",
+      "quantifiers": "Universal over all prime numbers.",
+      "scope_and_credit": "The page makes the same assumption on the modulus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant maps are allowed, as in the counterexample.",
+      "clause": "group",
+      "conclusion": "Every element receives one residue as its weight.",
+      "definitions": "The residues form the group of integers modulo the prime.",
+      "dependencies": "Uses the ring of residues from Mathlib.",
+      "hypotheses": "The ground set is an arbitrary finite type.",
+      "nonvacuity": "Weight maps exist for each finite set.",
+      "quantifiers": "Universal over all weight maps into the residues.",
+      "scope_and_credit": "The page writes the same map into the cyclic group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty base contributes the sum zero.",
+      "clause": "sums",
+      "conclusion": "The number of distinct sums is counted.",
+      "definitions": "A base is a maximal independent set of the matroid.",
+      "dependencies": "Uses finite sums in the group of residues.",
+      "hypotheses": "The ground set is the whole type.",
+      "nonvacuity": "The free matroid on two elements has exactly one base.",
+      "quantifiers": "The set contains one sum for each base.",
+      "scope_and_credit": "The page counts the same sums of bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For rank one the missing correction vanishes.",
+      "clause": "bound",
+      "conclusion": "The printed number is claimed as a lower bound.",
+      "definitions": "The right side is the smaller one of the prime and the rank sum.",
+      "dependencies": "Uses the rank of the preimage of each residue.",
+      "hypotheses": "No correction by the rank is included, as printed.",
+      "nonvacuity": "Two free elements of weight zero violate it for the prime two.",
+      "quantifiers": "Stated for each matroid, prime and weight map.",
+      "scope_and_credit": "The omission is named in the source text of the proposal.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "683b72348efa22915a7b1bdc17a3d8559c2fe7371ec2b6f59c3f7ff9a33103f9",
+  "repository": "lean4human/L4H-20261216-083954-78D6-PrintedPrimeOrderMatroidBaseBound",
+  "reviewer_operation": "site-review-VofW9mQKvRWKoKQWfK5S5I3_o-jx7CyKcdWBfxtqi2Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page prints a lower bound for prime order without the correction by one minus the rank. The target repeats exactly this printed formula for every finite matroid, every prime and every weight map, and the source text says openly that the formula differs from the cited theorem. So the target is complete for the printed sentence, although this sentence is false.",
+  "source_digest": "40b29f5f512acf94c3fae25b4cd6df26975c5fea3ec02a06f0569c46cdacb597",
+  "target_id": "proposition"
+}

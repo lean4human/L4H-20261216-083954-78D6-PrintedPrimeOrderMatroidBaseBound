@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "be prime",
+      "id": "prime",
+      "lean_fragment": "p.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "{\\mathbb Z}_p",
+      "id": "group",
+      "lean_fragment": "w : E → ZMod p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is a base",
+      "id": "sums",
+      "lean_fragment": "M.IsBase (B : Set E)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\min",
+      "id": "bound",
+      "lean_fragment": "min p (primeRanks369 M w) ≤ (primeSums369 M w).ncard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-47e72f00e7cc32c72eb51063babde3be3502826f",
+  "reading": {
+    "en": {
+      "contribution": "A free matroid on two elements with both weights zero refutes the displayed bound modulo two.",
+      "credit": "The Garden discussion omits the correction of one minus the rank that appears in Schrijver and Seymour’s Theorem 2.1. The mistake belongs to the transcription.",
+      "motivation": "The only base contains both elements, giving one sum. The zero fiber has rank two and the other fiber has rank zero. The displayed minimum is two. The original correction lowers it to one.",
+      "statement": "Does the following formula printed in the Garden hold for every finite matroid $M$ and map $w:E\\to\\mathbb Z_p$ with $p$ prime? The number of distinct base weight sums is at least $\\min(p,\\sum_g r(w^{-1}(g)))$.",
+      "title": "A false prime-order rank bound printed in the Garden"
+    },
+    "zh": {
+      "contribution": "取两个元素上的自由拟阵，两权都为零，模二即得印刷式的反例。",
+      "credit": "题库讨论转录时漏掉了 Schrijver 和 Seymour 定理 2.1 中的一减拟阵秩。",
+      "motivation": "唯一的基包含两个元素，只给出一个和。零的原像秩为二，另一个原像秩为零。印刷式要求至少两个和，原论文的修正使下界降为一。",
+      "statement": "题库印出的下界是否对所有有限拟阵 $M$、素数 $p$ 及映射 $w:E\\to\\mathbb Z_p$ 成立？不同的基权和数量至少为 $\\min(p,\\sum_g r(w^{-1}(g)))$。",
+      "title": "题库误印的素数阶秩下界及其反例"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-083954-78D6-PrintedPrimeOrderMatroidBaseBound",
+  "review_scope": {
+    "boundary_cases": "For rank one the missing correction vanishes. Prime two already detects the problem at rank two.",
+    "correspondence": {
+      "conclusion": "The target is the universal assertion in the display. Its negation is witnessed by the two-element example.",
+      "correspondence": "In the two-element example the unique base sums to zero, the ranks are two and zero, and the minimum with two is two. This gives a direct disproof without any unproved premise.",
+      "definitions": "Count sums as a set and sum the preimage ranks over all residues.",
+      "hypotheses": "A prime modulus is nonzero. The finite ambient type is precisely the ground set.",
+      "reviewer": "site-review-VofW9mQKvRWKoKQWfK5S5I3_o-jx7CyKcdWBfxtqi2Q",
+      "scope": "This tests only the historical formula on the Garden page.",
+      "source_statement": "Does the following formula printed in the Garden hold for every finite matroid $M$ and map $w:E\\to\\mathbb Z_p$ with $p$ prime? The number of distinct base weight sums is at least $\\min(p,\\sum_g r(w^{-1}(g)))$."
+    },
+    "dependencies": "Matroid base, finite sum, rank and modular arithmetic.",
+    "domains": "All finite ground sets and prime moduli.",
+    "nonvacuity": "The free matroid on the two residues with constant zero weight is a counterexample.",
+    "preparer": "site-publication-47e72f00e7cc32c72eb51063babde3be3502826f",
+    "reviewer": "site-review-VofW9mQKvRWKoKQWfK5S5I3_o-jx7CyKcdWBfxtqi2Q",
+    "source_sha256": "40b29f5f512acf94c3fae25b4cd6df26975c5fea3ec02a06f0569c46cdacb597",
+    "target_digest": "a376e58e122cfa02f07c295d887ca9d7ce87133f1273603a2933d8461188acab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Open Problem Garden"
+    ],
+    "locator": "Open Problem Garden, node 369, Discussion, Schrijver and Seymour as printed",
+    "path": "README.md",
+    "prior_credit": "The Garden discussion omits the correction of one minus the rank that appears in Schrijver and Seymour’s Theorem 2.1. The mistake belongs to the transcription.",
+    "revision": "47e72f00e7cc32c72eb51063babde3be3502826f",
+    "sha256": "40b29f5f512acf94c3fae25b4cd6df26975c5fea3ec02a06f0569c46cdacb597"
+  },
+  "source_digest": "40b29f5f512acf94c3fae25b4cd6df26975c5fea3ec02a06f0569c46cdacb597",
+  "sources": {
+    "README.md": {
+      "sha256": "40b29f5f512acf94c3fae25b4cd6df26975c5fea3ec02a06f0569c46cdacb597"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Matroid.Rank.ENat\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\ndef primeSums369 {p : ℕ} {E : Type} (M : Matroid E) (w : E → ZMod p) : Set (ZMod p) :=\n  {s | ∃ B : Finset E, M.IsBase (B : Set E) ∧ ∑ b ∈ B, w b = s}\n\nnoncomputable def primeRanks369 {p : ℕ} [NeZero p] {E : Type}\n    (M : Matroid E) (w : E → ZMod p) : ℕ :=\n  ∑ g : ZMod p, (M.eRk (w ⁻¹' {g})).toNat\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [NeZero p], p.Prime → ∀ (E : Type) [Finite E] (M : Matroid E),\n    M.E = Set.univ → ∀ w : E → ZMod p,\n      min p (primeRanks369 M w) ≤ (primeSums369 M w).ncard",
+    "state": "preparing",
+    "target_digest": "a376e58e122cfa02f07c295d887ca9d7ce87133f1273603a2933d8461188acab"
+  },
+  "target_id": "proposition"
+}
